@@ -5,7 +5,7 @@ def traction_patch(r, R, A):
     return np.where(r < R, A, 0)
 
 
-def vector_force(d=1000, A=200, nu=0.49, E=9000):
+def vector_force(d=1000, A=200, nu=0.49, E=9000, R=5):
     # Create Coordinates (centered at 0 for better physical interpretation)
     x = np.arange(d) - d // 2
     y = np.arange(d) - d // 2
@@ -21,8 +21,8 @@ def vector_force(d=1000, A=200, nu=0.49, E=9000):
     ## Traction patch
     r = np.sqrt(X**2 + Y**2)
     r = np.where(r != 0, r, 1e-10)
-    Fx = traction_patch(r, 5, A) * X / r
-    Fy = traction_patch(r, 5, A) * Y / r
+    Fx = traction_patch(r, R, A) * X / r
+    Fy = traction_patch(r, R, A) * Y / r
 
     # Fourier Transform
     FFx = np.fft.fft2(Fx)
@@ -59,7 +59,7 @@ def vector_force(d=1000, A=200, nu=0.49, E=9000):
     print(f"Max FFx: {np.max(np.abs(FFx)):.6f}")
     print(f"Max Ux: {np.max(np.abs(ux)):.6f}")
 
-    return ux, uy
+    return ux, uy, Fx, Fy
 
 
 def add_gaussian_noise(displacement, noise_level=0.05):

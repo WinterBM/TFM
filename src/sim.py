@@ -43,11 +43,6 @@ def generate_before(
         )
         before += profile
 
-    broad = np.mean(before) * np.exp(
-        (((X - d // 2) ** 2) + (Y - d // 2) ** 2) / (2 * d**2)
-    )
-    before -= broad
-
     return before, bead_pos
 
 
@@ -220,11 +215,7 @@ def generate_after_vector(
     X, Y = np.meshgrid(np.arange(d), np.arange(d))
     after = np.zeros((d, d))
     after += background
-    for row in range(d):
-        for col in range(d):
-            after[row][col] += np.random.normal(
-                -noise_level, noise_level
-            )  # Add some noise
+    after += np.random.normal(-noise_level, noise_level, (d, d))
 
     for pos in new_pos:
         profile = (
@@ -233,10 +224,5 @@ def generate_after_vector(
             * np.exp(-((Y - pos[0]) ** 2) / (2 * sigma**2))
         )
         after += profile
-
-    broad = np.mean(after) * np.exp(
-        (((X - d // 2) ** 2) + (Y - d // 2) ** 2) / (2 * d**2)
-    )
-    before -= broad
 
     return after
