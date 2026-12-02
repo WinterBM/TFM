@@ -8,7 +8,7 @@ from traction_force.plot import plot_dis_vec
 import sim
 import vector
 
-d = 360
+d = 1000
 bead_density = 9
 A = 900
 E = 1200
@@ -17,7 +17,9 @@ noise = 10
 background = 100
 sigma = 1
 bead_intensity = 200
-R = 10
+R = 5
+N = 6
+C_r = 50
 
 # Generate before
 before, pos = sim.generate_before(
@@ -35,7 +37,16 @@ plt.imshow(before, cmap="gray")
 # plt.savefig("test/before.tiff")
 
 # Generate after
-ux, uy, Fx, Fy = vector.vector_force(d, A, nu, E, R)
+ux, uy, Fx, Fy = vector.vector_force(d, 0, nu, E, R, d // 2, d // 2)
+for i in range(6):
+    Cx = C_r * np.cos(i * 2 * np.pi / N) + d // 2
+    Cy = C_r * np.sin(i * 2 * np.pi / N) + d // 2
+    uxt, uyt, Fxt, Fyt = vector.vector_force(d, A, nu, E, R, Cx, Cy)
+    ux += uxt
+    uy += uyt
+    Fx += Fxt
+    Fy += Fyt
+
 # ux = vector.add_gaussian_noise(ux, noise)
 # uy = vector.add_gaussian_noise(uy, noise)
 after = sim.generate_after_vector(before, pos, ux, uy, background, d, noise, A, sigma)
@@ -78,5 +89,4 @@ plt.savefig("test/True_Tractions.pdf")
 
 plt.show()
 
-# Calculate differences in displacements
-print(np.sum(result[:, :, 1] ** 2 - ux[::13, ::13] ** 2) / (50 * 50))
+# Calculate some metric for reconstructed values

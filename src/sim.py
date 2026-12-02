@@ -27,13 +27,15 @@ def generate_before(
     bead_pos = []
 
     before += background
-    for row in range(d):
-        for col in range(d):
-            if random.randrange(1, 11) > bead_density:
-                bead_pos.append((row, col))
-            before[row][col] += np.random.normal(
-                -noise_level, noise_level
-            )  # Add some noise
+    # Vectorized bead placement
+    rand_vals = np.random.randint(
+        1, 11, size=(d, d)
+    )  # same distribution as random.randrange(1, 11)
+    mask = rand_vals > bead_density
+    rows, cols = np.where(mask)
+    bead_pos = list(zip(rows.tolist(), cols.tolist()))
+
+    before += np.random.normal(-noise_level, noise_level, (d, d))
 
     for pos in bead_pos:
         profile = (
@@ -208,9 +210,9 @@ def generate_after_vector(
         x = int(pos[1])
         y = int(pos[0])
 
-        x += int(ux[y][x])
-        y += int(uy[y][x])
-        new_pos.append((y, x))
+        x_new = x + ux[y][x]
+        y_new = y + uy[y][x]
+        new_pos.append((y_new, x_new))
 
     X, Y = np.meshgrid(np.arange(d), np.arange(d))
     after = np.zeros((d, d))
