@@ -8,7 +8,7 @@ from traction_force.plot import plot_dis_vec
 import sim
 import vector
 
-d = 1000
+d = 500
 bead_density = 9
 A = 900
 E = 1200
@@ -61,7 +61,7 @@ result = dft_displacement(before, after, 12, 12)[0]
 
 
 plot_dis_vec(result, mode="magnitude")
-plt.savefig("test/calculated_displacement.pdf")
+plt.savefig("test/calculated_displacement.jpg")
 
 # Calculate tractions
 tractions = tract(result, E, nu, 1, 1e-15, 70, 70, 2)
@@ -69,7 +69,7 @@ tractions = tract(result, E, nu, 1, 1e-15, 70, 70, 2)
 t = tractions["tractions"].real
 
 plot_dis_vec(t, mode="magnitude")
-plt.savefig("test/calculated_traction.pdf")
+plt.savefig("test/calculated_traction.jpg")
 
 # print(np.max(result))
 
@@ -79,12 +79,14 @@ Image.fromarray(after).save("test/after.tif")
 plt.figure()
 plt.imshow(np.sqrt(ux**2 + uy**2))
 plt.title("True Displacements")
-plt.savefig("test/True_Displacement.pdf")
+plt.colorbar()
+plt.savefig("test/True_Displacement.jpg")
 
 plt.figure()
 plt.imshow(np.sqrt(Fx**2 + Fy**2))
 plt.title("True Tractions")
-plt.savefig("test/True_Tractions.pdf")
+plt.colorbar()
+plt.savefig("test/True_Tractions.jpg")
 
 
 plt.show()
