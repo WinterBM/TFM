@@ -8,18 +8,20 @@ from traction_force.plot import plot_dis_vec
 import sim
 import vector
 
-d = 500
-bead_density = 9
-A = 900
-E = 1200
+d = 1000  # in pixel
+bead_density = 0.02  # in percent
+A = 900  # Pascal
+E = 1200  # Youngs Modulus in pascal
 nu = 0.49
 noise = 10
 background = 100
-sigma = 1
+sigma = 0.1  # Micrometer
 bead_intensity = 200
-R = 5
-N = 6
-C_r = 50
+R = 2  # Micrometer
+N = 6  # Number of adhesion spots
+C_r = 10  # in micrometer
+mue2pix = 0.1  # micrometer per pixel
+sigma /= mue2pix
 
 # Generate before
 before, pos = sim.generate_before(
@@ -39,9 +41,9 @@ plt.imshow(before, cmap="gray")
 # Generate after
 ux, uy, Fx, Fy = vector.vector_force(d, 0, nu, E, R, d // 2, d // 2)
 for i in range(6):
-    Cx = C_r * np.cos(i * 2 * np.pi / N) + d // 2
-    Cy = C_r * np.sin(i * 2 * np.pi / N) + d // 2
-    uxt, uyt, Fxt, Fyt = vector.vector_force(d, A, nu, E, R, Cx, Cy)
+    Cx = C_r / mue2pix * np.cos(i * 2 * np.pi / N) + d // 2
+    Cy = C_r / mue2pix * np.sin(i * 2 * np.pi / N) + d // 2
+    uxt, uyt, Fxt, Fyt = vector.vector_force(d, A, nu, E, R / mue2pix, Cx, Cy)
     ux += uxt
     uy += uyt
     Fx += Fxt
@@ -57,7 +59,7 @@ plt.imshow(after, cmap="gray")
 # plt.savefig("test/after.tiff")
 
 # Calculate displacements
-result = dft_displacement(before, after, 12, 12)[0]
+result = dft_displacement(before, after, 12, 12)[0] * mue2pix
 
 
 plot_dis_vec(result, mode="magnitude")
@@ -92,3 +94,4 @@ plt.savefig("test/True_Tractions.jpg")
 plt.show()
 
 # Calculate some metric for reconstructed values
+#

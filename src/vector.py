@@ -5,8 +5,8 @@ def traction_patch(r, R, A):
     return np.where(r < R, A, 0)
 
 
-def vector_force(d=1000, A=200, nu=0.49, E=9000, R=5, cx=0, cy=0):
-    # Create Coordinates (centered at 0 for better physical interpretation)
+def vector_force(d=1000, A=200, nu=0.49, E=9000, R=5.0, cx=0, cy=0):
+    # Create Coordinates (centered at c for better physical interpretation)
     x = np.arange(d) - cx
     y = np.arange(d) - cy
     X, Y = np.meshgrid(x, y)

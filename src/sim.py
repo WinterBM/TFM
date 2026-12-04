@@ -6,7 +6,12 @@ from scipy.special import ellipe, ellipk
 
 
 def generate_before(
-    d: int, bead_density: int, noise_level=1, background=100, amplitude=1000, sigma=0.5
+    d: int,
+    bead_density: float,
+    noise_level=1,
+    background=100,
+    amplitude=1000,
+    sigma=0.5,
 ) -> np.ndarray:
     """
     Generates a synthetic bead image.
@@ -27,11 +32,8 @@ def generate_before(
     bead_pos = []
 
     before += background
-    # Vectorized bead placement
-    rand_vals = np.random.randint(
-        1, 11, size=(d, d)
-    )  # same distribution as random.randrange(1, 11)
-    mask = rand_vals > bead_density
+    # bead_density directly = probability a pixel is a bead center
+    mask = np.random.rand(d, d) < bead_density
     rows, cols = np.where(mask)
     bead_pos = list(zip(rows.tolist(), cols.tolist()))
 
@@ -200,7 +202,6 @@ def generate_after_vector(
         before: Before Image
         magnitude: Magnitude of force
         force_par: force parameters
-
     Returns:
 
     """
