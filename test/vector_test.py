@@ -8,7 +8,7 @@ from traction_force.plot import plot_dis_vec
 import sim
 import vector
 
-d = 1000  # in pixel
+d = 500  # in pixel
 bead_density = 0.02  # in percent
 A = 900  # Pascal
 E = 1200  # Youngs Modulus in pascal
@@ -94,4 +94,4 @@ plt.savefig("test/True_Tractions.jpg")
 plt.show()
 
 # Calculate some metric for reconstructed values
-#
+## Compare average traction stress
