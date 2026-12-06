@@ -54,11 +54,6 @@ def vector_force(d=1000, A=200, nu=0.49, E=9000, R=5.0, cx=0, cy=0):
     ux = np.fft.ifft2(Fu[0]).real
     uy = np.fft.ifft2(Fu[1]).real
 
-    # Debug
-    print(f"Max Fx: {np.max(Fx):.6f}")
-    print(f"Max FFx: {np.max(np.abs(FFx)):.6f}")
-    print(f"Max Ux: {np.max(np.abs(ux)):.6f}")
-
     return ux, uy, Fx, Fy
 
 
