@@ -12,7 +12,7 @@
 (Size 500 500)
 (Spacing 1 1)
 (Transform "EulerTransform")
-(TransformParameters -0.0000249222416435864 -0.0021778316357748957 0.0025798652582129985)
+(TransformParameters 0.000029859673652335337 0.01323515493933671 -0.013265861357717209)
 (UseDirectionCosines "true")
 
 // ResampleInterpolator specific
