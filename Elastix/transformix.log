@@ -7,17 +7,17 @@ Command line options from ElastixBase:
 -jacmat   unspecified, so no dT/dx computed
 
 Reading input image ...
-  Reading input image took 2.14577e-06 s
+  Reading input image took 1.90735e-06 s
 Calling all ReadFromFile()'s ...
-  Calling all ReadFromFile()'s took 0.000274897 s
+  Calling all ReadFromFile()'s took 0.00028801 s
 Transforming points ...
   The transform is evaluated on some points, specified in the input point file.
   Reading input point file: Elastix/points.txt
   Input points are specified in world coordinates.
-  Number of specified input points: 1764
+  Number of specified input points: 3969
   The input points are transformed.
   The transformed points are saved in: Elastix/outputpoints.txt
-  Transforming points done, it took 0.00s
+  Transforming points done, it took 0.01s
 Compute determinant of spatial Jacobian ...
   The command-line option "-jac" is not used, so no det(dT/dx) computed.
   Computing determinant of spatial Jacobian done, it took 0.00s
@@ -25,4 +25,4 @@ Compute spatial Jacobian (full matrix) ...
   The command-line option "-jacmat" is not used, so no dT/dx computed.
   Computing spatial Jacobian done, it took 0.00s
 Resampling image and writing to disk ...
-  Resampling took 0.03s
+  Resampling took 0.02s

@@ -5,7 +5,7 @@ def traction_patch(r, R, A):
     return np.where(r < R, A, 0)
 
 
-def vector_force(d=1000, A=200, nu=0.49, E=9000, R=5.0, cx=0, cy=0):
+def vector_force(d=1000, A=200, nu=0.49, E=9000, R=5.0, cx=0, cy=0, mue2pix=0.1):
     # Create Coordinates (centered at c for better physical interpretation)
     x = np.arange(d) - cx
     y = np.arange(d) - cy
@@ -21,20 +21,23 @@ def vector_force(d=1000, A=200, nu=0.49, E=9000, R=5.0, cx=0, cy=0):
     ## Traction patch
     r = np.sqrt(X**2 + Y**2)
     r = np.where(r != 0, r, 1e-10)
-    Fx = traction_patch(r, R, A) * X / r
-    Fy = traction_patch(r, R, A) * Y / r
+    # Fx = traction_patch(r, R, A) * X / r
+    # Fy = traction_patch(r, R, A) * Y / r
+    theta = np.arctan2(d // 2 - cy, d // 2 - cx)
+    Fx = traction_patch(r, R, A) * np.cos(theta)
+    Fy = traction_patch(r, R, A) * np.sin(theta)
 
     # Fourier Transform
     FFx = np.fft.fft2(Fx)
     FFy = np.fft.fft2(Fy)
-    kx = np.fft.fftfreq(d, 1) * 2 * np.pi  # spatial frequency in x-direction
-    ky = np.fft.fftfreq(d, 1) * 2 * np.pi  # spatial frequency in y-direction
+    kx = np.fft.fftfreq(d, mue2pix) * 2 * np.pi  # spatial frequency in x-direction
+    ky = np.fft.fftfreq(d, mue2pix) * 2 * np.pi  # spatial frequency in y-direction
     KX, KY = np.meshgrid(kx, ky)
 
     # Boussinesq
     mu = E / (2 * (1 + nu))
     K = np.sqrt(KX**2 + KY**2)
-    epsilon = 1e-1  # Small parameter for regularization
+    epsilon = 1e-10  # Small parameter for regularization
     K_reg = np.sqrt(K**2 + epsilon**2)
 
     G = np.zeros((2, 2, d, d), dtype=np.complex128)

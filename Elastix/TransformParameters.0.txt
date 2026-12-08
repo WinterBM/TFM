@@ -12,7 +12,7 @@
 (Size 500 500)
 (Spacing 1 1)
 (Transform "EulerTransform")
-(TransformParameters -0.000017927404688280163 0.001950222648044628 -0.00044972480147467827)
+(TransformParameters -0.0000249222416435864 -0.0021778316357748957 0.0025798652582129985)
 (UseDirectionCosines "true")
 
 // ResampleInterpolator specific
@@ -24,4 +24,4 @@
 (DefaultPixelValue 0)
 (Resampler "DefaultResampler")
 (ResultImageFormat "nii")
-(ResultImagePixelType "float64")
+(ResultImagePixelType "uint16")

@@ -37,7 +37,7 @@ def generate_before(
     rows, cols = np.where(mask)
     bead_pos = list(zip(rows.tolist(), cols.tolist()))
 
-    before += np.random.normal(-noise_level, noise_level, (d, d))
+    before += np.random.normal(0, noise_level, (d, d))
 
     for pos in bead_pos:
         profile = (
@@ -46,6 +46,9 @@ def generate_before(
             * np.exp(-((Y - pos[0]) ** 2) / (2 * sigma**2))
         )
         before += profile
+
+    # --- cast to proper 8-bit grayscale ---
+    before = np.clip(np.round(before), 0, 255).astype(np.uint16)
 
     return before, bead_pos
 
@@ -218,7 +221,7 @@ def generate_after_vector(
     X, Y = np.meshgrid(np.arange(d), np.arange(d))
     after = np.zeros((d, d))
     after += background
-    after += np.random.normal(-noise_level, noise_level, (d, d))
+    after += np.random.normal(0, noise_level, (d, d))
 
     for pos in new_pos:
         profile = (
@@ -227,5 +230,8 @@ def generate_after_vector(
             * np.exp(-((Y - pos[0]) ** 2) / (2 * sigma**2))
         )
         after += profile
+
+    # --- cast to proper 8-bit grayscale ---
+    after = np.clip(np.round(after), 0, 255).astype(np.uint16)
 
     return after
