@@ -1,4 +1,4 @@
-(CenterOfRotationPoint 249.5 249.5)
+(CenterOfRotationPoint 349.5 349.5)
 (Direction 1 0 0 1)
 (FixedImageDimension 2)
 (FixedInternalImagePixelType "float")
@@ -9,10 +9,10 @@
 (MovingInternalImagePixelType "float")
 (NumberOfParameters 3)
 (Origin 0 0)
-(Size 500 500)
+(Size 700 700)
 (Spacing 1 1)
 (Transform "EulerTransform")
-(TransformParameters 0.000029859673652335337 0.01323515493933671 -0.013265861357717209)
+(TransformParameters 0.00002251484470987268 0.0020042160926528386 0.005066108633325817)
 (UseDirectionCosines "true")
 
 // ResampleInterpolator specific

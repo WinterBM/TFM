@@ -40,12 +40,22 @@ def generate_before(
     before += np.random.normal(0, noise_level, (d, d))
 
     for pos in bead_pos:
+        xl = int(pos[1] - 10 * sigma)
+        xu = int(pos[1] + 10 * sigma)
+        yl = int(pos[0] - 10 * sigma)
+        yu = int(pos[0] + 10 * sigma)
+
+        xl_c, xu_c = max(0, xl), min(d, xu)
+        yl_c, yu_c = max(0, yl), min(d, yu)
+        if xl_c >= xu_c or yl_c >= yu_c:
+            continue  # bead window fully outside image somehow
+
         profile = (
             amplitude
-            * np.exp(-((X - pos[1]) ** 2) / (2 * sigma**2))
-            * np.exp(-((Y - pos[0]) ** 2) / (2 * sigma**2))
+            * np.exp(-((X[yl_c:yu_c, xl_c:xu_c] - pos[1]) ** 2) / (2 * sigma**2))
+            * np.exp(-((Y[yl_c:yu_c, xl_c:xu_c] - pos[0]) ** 2) / (2 * sigma**2))
         )
-        before += profile
+        before[yl_c:yu_c, xl_c:xu_c] += profile
 
     # --- cast to proper 8-bit grayscale ---
     before = np.clip(np.round(before), 0, 255).astype(np.uint16)
@@ -224,12 +234,22 @@ def generate_after_vector(
     after += np.random.normal(0, noise_level, (d, d))
 
     for pos in new_pos:
+        xl = int(pos[1] - 10 * sigma)
+        xu = int(pos[1] + 10 * sigma)
+        yl = int(pos[0] - 10 * sigma)
+        yu = int(pos[0] + 10 * sigma)
+
+        xl_c, xu_c = max(0, xl), min(d, xu)
+        yl_c, yu_c = max(0, yl), min(d, yu)
+        if xl_c >= xu_c or yl_c >= yu_c:
+            continue  # bead window fully outside image somehow
+
         profile = (
             amplitude
-            * np.exp(-((X - pos[1]) ** 2) / (2 * sigma**2))
-            * np.exp(-((Y - pos[0]) ** 2) / (2 * sigma**2))
+            * np.exp(-((X[yl_c:yu_c, xl_c:xu_c] - pos[1]) ** 2) / (2 * sigma**2))
+            * np.exp(-((Y[yl_c:yu_c, xl_c:xu_c] - pos[0]) ** 2) / (2 * sigma**2))
         )
-        after += profile
+        after[yl_c:yu_c, xl_c:xu_c] += profile
 
     # --- cast to proper 8-bit grayscale ---
     after = np.clip(np.round(after), 0, 255).astype(np.uint16)
